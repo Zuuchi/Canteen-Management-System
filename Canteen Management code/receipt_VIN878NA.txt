@@ -1,0 +1,15 @@
+
+==============================
+        CANTEEN RECEIPT
+==============================
+Student Names: Vineet Chandarana
+------------------------------
+Samosa                  2000 Ugx
+Fried Rice              7000 Ugx
+Chicken Wings          12000 Ugx
+Water                   1500 Ugx
+Ice Cream               5000 Ugx
+------------------------------
+Total: 27500.00 Ugx
+New Balance: 172500.00 Ugx
+==============================

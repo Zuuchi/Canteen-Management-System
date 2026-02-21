@@ -1,0 +1,121 @@
+FILENAME ← "Student Data.txt"
+
+CLASS Student
+    METHOD (first_name, last_name, student_id=None, balance=0.0)
+        SET self.first_name ← first_name
+        SET self.last_name ← last_name
+        IF student_id IS NOT None THEN
+            SET self.student_id ← student_id
+        ELSE
+            SET self.student_id ← CALL generate_student_id()
+        SET self.balance ← balance
+
+    METHOD generate_student_id()
+        GENERATE random_number BETWEEN 100 AND 999
+        RETURN UPPERCASE(first_name[0:3]) + random_number + UPPERCASE(last_name[-2:])
+
+    METHOD deposit(amount)
+        self.balance ← self.balance + amount
+        RETURN self.balance
+
+    METHOD make_purchase(amount)
+        IF amount ≤ self.balance THEN
+            self.balance ← self.balance - amount
+            RETURN TRUE
+        ELSE
+            RETURN FALSE
+
+    METHOD generate_receipt(items, total_cost)
+        CREATE receipt STRING WITH HEADER
+        ADD "Student Names: " + self.first_name + self.last_name TO receipt
+        FOR EACH item, price IN items
+            ADD item AND price TO receipt
+        ADD total_cost AND new balance TO receipt
+        SET receipt_filename ← "receipt_" + self.student_id + ".txt"
+        OPEN receipt_filename FOR WRITING
+        WRITE receipt TO FILE
+        RETURN "Receipt saved to " + receipt_filename
+
+CLASS Canteen
+    METHOD __init__()
+        INITIALIZE self.students AS EMPTY DICTIONARY
+        INITIALIZE self.menu WITH FOOD ITEMS AND PRICES
+        CALL load_students()
+
+    METHOD load_students()
+        TRY
+            OPEN FILENAME FOR READING
+            FOR EACH line IN FILE
+                SPLIT line BY "," INTO student_id, first_name, last_name, balance
+                CONVERT balance TO INTEGER
+                CREATE Student OBJECT WITH LOADED DATA
+                ADD TO self.students USING student_id AS KEY
+        EXCEPT FILE NOT FOUND
+            DO NOTHING
+
+    METHOD add_student(first_name, last_name)
+        CREATE new Student OBJECT
+        ADD TO self.students
+        APPEND student data TO FILENAME
+        RETURN student.student_id
+
+    METHOD record_deposit(student_id, amount)
+        IF student_id EXISTS IN self.students THEN
+            CALL deposit(amount) ON STUDENT
+            INITIALIZE updated_students AS EMPTY LIST
+            OPEN FILENAME FOR READING
+            FOR EACH line IN FILE
+                SPLIT line INTO data
+                IF data[0] == student_id THEN
+                    UPDATE data[3] WITH NEW BALANCE
+                APPEND updated data TO updated_students
+            OPEN FILENAME FOR WRITING
+            FOR EACH student IN updated_students
+                WRITE student TO FILE
+            RETURN "Deposit successful. New balance: " + new_balance
+        ELSE
+            RETURN "Student ID not found."
+
+    METHOD make_purchase(student_id, items)
+        IF student_id NOT IN self.students THEN
+            RETURN "Student ID not found."
+        INITIALIZE selected_items AS EMPTY DICTIONARY
+        SET total_cost ← 0
+        FOR EACH item IN items
+            IF item NOT IN menu THEN
+                RETURN "Item '" + item + "' not available."
+            ADD item AND price TO selected_items
+            INCREMENT total_cost
+        IF CALL make_purchase(total_cost) ON STUDENT RETURNS TRUE THEN
+            INITIALIZE updated_students AS EMPTY LIST
+            OPEN FILENAME FOR READING
+            FOR EACH line IN FILE
+                SPLIT line INTO data
+                IF data[0] == student_id THEN
+                    UPDATE data[3] WITH NEW BALANCE
+                APPEND updated data TO updated_students
+            OPEN FILENAME FOR WRITING
+            FOR EACH student IN updated_students
+                WRITE student TO FILE
+            RETURN CALL generate_receipt(selected_items, total_cost) ON STUDENT
+        ELSE
+            RETURN "Insufficient balance."
+
+    METHOD view_all_students()
+        PRINT header layout
+        OPEN FILENAME FOR READING
+        FOR EACH line IN FILE
+            SPLIT line INTO students_det
+            PRINT student_id, first_name, last_name, balance
+
+    METHOD generate_report()
+        SET report ← "Transaction Report:\n"
+        FOR EACH student_id, student IN self.students
+            APPEND student info TO report
+        OPEN "transaction_report.txt" FOR WRITING
+        WRITE report TO FILE
+        RETURN "Report saved to transaction_report.txt"
+
+
+IF __name__ EQUALS "__main__" THEN
+    CALL main()

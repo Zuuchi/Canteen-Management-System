@@ -1,0 +1,15 @@
+
+==============================
+        CANTEEN RECEIPT
+==============================
+Student Names: Bob Smith
+------------------------------
+Samosa                  2000 Ugx
+Chapati                 1500 Ugx
+Water                   1500 Ugx
+Soda                    2500 Ugx
+Ice Cream               5000 Ugx
+------------------------------
+Total: 12500.00 Ugx
+New Balance: 62500.00 Ugx
+==============================

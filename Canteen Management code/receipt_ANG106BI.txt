@@ -1,0 +1,13 @@
+
+==============================
+        CANTEEN RECEIPT
+==============================
+Student Names: Angie Lugalambi
+------------------------------
+Samosa          x1      2000 Ugx
+Mandazi         x4      4000 Ugx
+Chicken Wings   x1     12000 Ugx
+------------------------------
+Total: 18000.00 Ugx
+New Balance: 22000.00 Ugx
+==============================

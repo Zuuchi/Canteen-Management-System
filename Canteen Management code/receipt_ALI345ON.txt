@@ -1,0 +1,15 @@
+
+==============================
+        CANTEEN RECEIPT
+==============================
+Student Names: Alice Johnson
+------------------------------
+Samosa          x2      4000 Ugx
+Chapati         x2      3000 Ugx
+Mandazi         x1      1000 Ugx
+Rolex           x2     10000 Ugx
+Water           x1      1500 Ugx
+------------------------------
+Total: 19500.00 Ugx
+New Balance: 81000.00 Ugx
+==============================
